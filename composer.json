@@ -1,6 +1,6 @@
 {
   "name": "gabrielfrdev/secure-passhash",
-  "description": "Secure CLI password hashing with Argon2id - Production-ready tool with strict security validation",
+  "description": "Command-line tool and PHP library to hash and verify passwords with Argon2id",
   "license": "MIT",
   "require": {
     "php": ">=8.1"
