@@ -47,7 +47,7 @@ class Hasher
 
     public static function hash(string $password, array $options = []): array
     {
-        if (empty($password)) {
+        if ($password === '') {
             throw new WeakPasswordException('Password cannot be empty.');
         }
 
@@ -60,34 +60,20 @@ class Hasher
         $mergedOptions = $options + $defaultConfig['options'];
         $algo = $defaultConfig['algo'];
 
-        if ($algo === PASSWORD_ARGON2ID) {
+        if ($defaultConfig['name'] === 'Argon2id') {
             self::validateArgonParameters($mergedOptions);
-        } elseif ($algo === PASSWORD_BCRYPT) {
+        } else {
             self::validateBcryptParameters($mergedOptions);
-        }
-
-        $hash = password_hash($password, $algo, $mergedOptions);
-
-        if ($hash === false) {
-            throw new HasherException('Failed to generate password hash. Internal error.');
         }
 
         return [
             'algorithm' => $defaultConfig['name'],
-            'hash' => $hash,
+            'hash' => password_hash($password, $algo, $mergedOptions),
         ];
     }
 
     public static function verify(string $password, string $hash): bool
     {
-        if (empty($password) || empty($hash)) {
-            return false;
-        }
-
-        if (strlen($hash) < 13) {
-            return false;
-        }
-
         return password_verify($password, $hash);
     }
 

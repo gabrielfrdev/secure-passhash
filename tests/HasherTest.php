@@ -28,6 +28,13 @@ class HasherTest extends TestCase
         Hasher::hash('');
     }
 
+    public function testAcceptsZeroAsPassword(): void
+    {
+        $hash = Hasher::hash('0')['hash'];
+
+        $this->assertTrue(Hasher::verify('0', $hash));
+    }
+
     public function testThrowsExceptionForVeryLongPassword(): void
     {
         $this->expectException(HasherException::class);
