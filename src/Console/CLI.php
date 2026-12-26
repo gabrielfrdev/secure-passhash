@@ -18,7 +18,7 @@ class CLI
             $argv = array_values(array_diff($argv, ['--verbose', '-v']));
             $command = $argv[0] ?? null;
 
-            if (!$command) {
+            if (!$command || in_array($command, ['help', '--help', '-h'], true)) {
                 $this->showHelp();
                 exit(0);
             }
